@@ -3,52 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Monitor de Humedad en Vivo</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #0f172a;
-      color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-    }
-    .tarjeta {
-      background-color: #1e293b;
-      padding: 40px 60px;
-      border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      text-align: center;
-      border: 1px solid #334155;
-    }
-    h1 {
-      font-size: 1.4rem;
-      color: #94a3b8;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    .valor {
-      font-size: 4.5rem;
-      font-weight: bold;
-      color: #38bdf8;
-      margin: 15px 0;
-    }
-    .estado {
-      font-size: 0.9rem;
-      color: #4ade80;
-    }
-  </style>
+  <title>AgroTech  | Smart GreenHouse</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="calendario.js" defer></script>
+  <script src="notificaciones.js" defer></script>
+
 </head>
 <body>
+    
 
-  <div class="tarjeta">
-    <h1>Humedad Ambiental</h1>
-    <div class="valor" id="dato-humedad">-- %</div>
-    <div class="estado" id="estado-conexion">Conectando con Firebase...</div>
-  </div>
+<aside class="sidebar">
+    <div class="brand">
+        <span class="brand-icon">🌱</span>
+        <div>
+            <h2>AgroTech</h2>
+            <small>Smart Greenhouse</small>
+        </div>
+    </div>
+
+    <p class="menu-label">MENÚ PRINCIPAL</p>
+
+    <nav class="navigation">
+        <a href="#inicio">Inicio</a>
+        <a href="#monitoreo">Monitoreo ambiental</a>
+        <a href="#calendario">Calendario de riego</a>
+        <a href="#notificaciones">Notificaciones</a>
+        <a href="#historial">Registro histórico</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <p>AgroTech © 2026</p>
+        <small>Agricultura inteligente</small>
+    </div>
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Panel de control</h1>
+            <p>Gestión inteligente del cultivo de orquídeas</p>
+        </div>
+        <span class="system-label">AgroTech IoT</span>
+    </header>
+
+    <section id="inicio" class="welcome-banner">
+        <div>
+            <span>SMART GREENHOUSE</span>
+            <h2>Cuidamos el crecimiento de tus orquídeas</h2>
+            <p>
+                Monitorea las condiciones ambientales y
+                organiza los ciclos de riego de tu invernadero.
+            </p>
+        </div>
+        <span class="plant-decoration">🌿</span>
+    </section>
+
+    <section id="monitoreo">
+        <div class="section-heading">
+            <h2>Monitoreo ambiental</h2>
+            <p>Condiciones actuales del invernadero</p>
+        </div>
+
+        <div class="monitor-grid">
+
+            <article class="tarjeta">
+                <span class="sensor-icon">💧</span>
+                <h3>Humedad ambiental</h3>
+
+                <div class="valor" id="dato-humedad">
+                    -- %
+                </div>
+
+                <div class="estado" id="estado-conexion">
+                    Conectando con Firebase...
+                </div>
+
+                <p class="sensor-reference">
+                    Humedad óptima: 80 %
+                </p>
+            </article>
+
+            <article class="tarjeta">
+                <span class="sensor-icon">🌡️</span>
+                <h3>Temperatura ambiental</h3>
+                <div class="valor">-- °C</div>
+                <p>Sensor pendiente de integración</p>
+                <p class="sensor-reference">
+                    Rango óptimo: 18–24 °C
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <section id="calendario" class="panel">
+        <div class="section-heading">
+            <h2>Calendario de riego</h2>
+            <p>Organiza los días y horarios de riego.</p>
+        </div>
+
+        <div id="calendario-riego"></div>
+    </section>
+
+    <section id="notificaciones" class="panel">
+        <h2>🔔 Notificaciones</h2>
+        <p>Consulta tus recordatorios de riego.</p>
+        <div id="lista-notificaciones"></div>
+    </section>
+
+    <section id="historial" class="panel">
+        <h2>Registro histórico</h2>
+        <p>Módulo pendiente de integración.</p>
+    </section>
+
+    <footer class="main-footer">
+        AgroTech — Sistema de monitoreo de orquídeas
+    </footer>
+
+</main>
 
   <script>
     // PEGA AQUÍ LA MISMA URL DE FIREBASE (SIN LA BARRA "/" AL FINAL)
@@ -77,4 +150,5 @@
   </script>
 
 </body>
+<script src="calendario.js" defer></script>
 </html>
