@@ -1,0 +1,268 @@
+:root {
+    --verde: #123b2a;
+    --fondo: #f4f7f5;
+    --borde: #e2e8e5;
+    --gris: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--fondo);
+    color: #1e293b;
+}
+
+button, input {
+    font: inherit;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+
+/* MENU LATERAL */
+
+.sidebar {
+    position: fixed;
+    width: 240px;
+    height: 100vh;
+    background: var(--verde);
+    color: white;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.brand h2 { margin: 0; }
+.brand-icon { font-size: 35px; }
+.brand small { color: #bbf7d0; }
+.menu-label { font-size: 11px; letter-spacing: 2px; }
+
+.navigation a {
+    display: block;
+    padding: 15px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.navigation a:hover {
+    background: #ffffff20;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    font-size: 12px;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.main-content {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+.topbar, .welcome-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.topbar p, .section-heading p {
+    color: var(--gris);
+}
+
+.system-label {
+    background: #dcfce7;
+    color: var(--verde);
+    padding: 10px;
+    border-radius: 20px;
+}
+
+.welcome-banner {
+    background: linear-gradient(120deg, #123b2a, #27834c);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+}
+
+.plant-decoration { font-size: 85px; }
+
+.monitor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.tarjeta, .panel {
+    background: white;
+    padding: 25px;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.sensor-icon { font-size: 30px; }
+.valor { font-size: 48px; font-weight: bold; }
+#dato-humedad { color: #0284c7; }
+.estado { font-size: 14px; }
+
+.sensor-reference {
+    border-top: 1px solid var(--borde);
+    padding-top: 15px;
+    margin-top: 20px;
+    color: var(--gris);
+}
+
+.main-footer {
+    text-align: center;
+    color: var(--gris);
+    font-size: 12px;
+}
+
+/* CALENDARIO */
+
+.riego-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+}
+
+.riego-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.riego-cabecera h3 { margin: 0; }
+
+.riego-semana, .riego-dias {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    text-align: center;
+}
+
+.riego-semana {
+    color: var(--gris);
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+button {
+    border: 0;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.riego-dia {
+    min-height: 45px;
+    background: var(--fondo);
+    color: var(--verde);
+    padding: 4px;
+}
+
+.riego-programado { background: #bbf7d0; }
+
+.riego-seleccionado {
+    background: #166534;
+    color: white;
+}
+
+.riego-formulario {
+    background: var(--fondo);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.riego-formulario input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+.riego-guardar {
+    background: #166534;
+    color: white;
+    width: 100%;
+}
+
+.riego-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.riego-item span { flex: 1; }
+.riego-editar { background: #e0f2fe; color: #0369a1; }
+.riego-eliminar { background: #fee2e2; color: #b91c1c; }
+
+#riego-lista { margin-top: 20px; }
+#riego-mensaje { margin-top: 12px; font-size: 13px; }
+
+/* ADAPTACION A CELULARES */
+
+@media (max-width: 900px) {
+    .sidebar { position: relative; width: 100%; height: auto; }
+    .main-content { margin: 0; padding: 15px; }
+    .monitor-grid, .riego-layout { grid-template-columns: 1fr; }
+    .plant-decoration, .sidebar-footer { display: none; }
+    .topbar { flex-wrap: wrap; }
+}
+/* NOTIFICACIONES */
+
+.notificacion-item {
+    background: #ecfdf5;
+    border-left: 4px solid #166534;
+    padding: 16px;
+    margin-top: 12px;
+    border-radius: 8px;
+    color: #123b2a;
+}
+
+.aviso-flotante {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background: #123b2a;
+    color: white;
+    padding: 22px;
+    border-radius: 12px;
+    width: 350px;
+    max-width: calc(100vw - 50px);
+    box-shadow: 0 8px 25px #00000030;
+    z-index: 9999;
+    animation: aparecer 0.4s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
