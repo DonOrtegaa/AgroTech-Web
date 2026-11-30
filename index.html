@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="calendario.js" defer></script>
   <script src="notificaciones.js" defer></script>
+  <script src="historial.js" defer></script>
 
 </head>
 <body>
@@ -113,8 +114,38 @@
     </section>
 
     <section id="historial" class="panel">
-        <h2>Registro histórico</h2>
-        <p>Módulo pendiente de integración.</p>
+        <div class="historial-encabezado">
+            <div>
+                <h2>Registro histórico</h2>
+                <p>Historial de riegos y eventos registrados en AgroTech.</p>
+            </div>
+            <div class="historial-controles">
+                <input type="date" id="filtro-fecha-historial" class="control-input">
+                <select id="filtro-tipo-historial" class="control-input">
+                    <option value="Todos">Todos los eventos</option>
+                    <option value="Riego programado">Riego programado</option>
+                    <option value="Recordatorio de riego">Recordatorio de riego</option>
+                </select>
+                <button type="button" id="btn-filtrar-historial" class="btn-primario-verde">Filtrar</button>
+                <button type="button" id="btn-limpiar-historial" class="btn-secundario">Limpiar</button>
+            </div>
+        </div>
+
+        <div class="tabla-contenedor">
+            <table class="tabla-historial">
+                <thead>
+                    <tr>
+                        <th>Fecha y hora</th>
+                        <th>Cultivo</th>
+                        <th>Tipo de evento</th>
+                        <th>Lecturas</th>
+                        <th>Estado</th>
+                        <th>Observación</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-historial-body"></tbody>
+            </table>
+        </div>
     </section>
 
     <footer class="main-footer">
